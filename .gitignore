@@ -1,0 +1,52 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+replay_pid*
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+nbproject/
+build/
+dist/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Encrypted/decrypted output files (do not commit real data)
+encrypted_files/*.encrypted
+decrypted_files/*
+outputs/*
+
+# Keep directory structure but not files
+!encrypted_files/.gitkeep
+!decrypted_files/.gitkeep
+!outputs/.gitkeep
+*.bat

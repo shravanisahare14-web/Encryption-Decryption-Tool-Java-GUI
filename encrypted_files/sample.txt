@@ -1,0 +1,12 @@
+This is a sample file for testing the Encryption Decryption Tool.
+
+You can use this file to test file encryption and decryption.
+The tool uses AES-256-GCM authenticated encryption with PBKDF2 key derivation.
+
+Features tested:
+1. File encryption - select this file and encrypt it
+2. File decryption - decrypt the encrypted file back
+3. Text encryption - copy this text and encrypt it
+4. Text decryption - paste ciphertext and decrypt it
+
+Remember to use the same password for encryption and decryption!
