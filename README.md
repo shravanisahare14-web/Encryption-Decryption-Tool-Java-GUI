@@ -1,240 +1,379 @@
-# Encryption Decryption Tool Using Java GUI
+# 🔐 Encryption Decryption Tool Using Java GUI
 
-A secure desktop application built in Java with Swing GUI that encrypts and decrypts text and files using AES-256-GCM authenticated encryption with PBKDF2 password-based key derivation.
+<div align="center">
 
-## Problem Statement
+<img src="https://img.shields.io/badge/Java-17+-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
+<img src="https://img.shields.io/badge/Swing-GUI-2E8B57?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/AES--256-GCM-0052CC?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/PBKDF2-HMAC--SHA256-8A2BE2?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Security-Cryptography-red?style=for-the-badge"/>
 
-Data privacy and secure sharing are critical requirements in modern software systems. This tool demonstrates applied cryptography, secure key derivation, authenticated encryption, file handling, and user-friendly GUI development using Java.
+### 🛡️ Enterprise-Grade Encryption Tool Built with Java Swing
 
-## Industry Relevance
+*A modern desktop application for securely encrypting and decrypting text & files using AES-256-GCM authenticated encryption.*
 
-This project demonstrates concepts used in:
-- Secure messaging applications (Signal, WhatsApp)
-- Banking software and financial systems
-- Password managers (LastPass, Bitwarden)
-- Cloud storage encryption (Dropbox, Google Drive)
-- File protection systems and DRM
-- Healthcare data protection (HIPAA compliance)
-- Enterprise application security
-- Secure data transmission over networks
-- Cybersecurity tools and incident response
+</div>
 
-## Tech Stack
+---
 
-- **Language**: Java 8+
-- **GUI Framework**: Java Swing
-- **Encryption**: AES-256-GCM (Authenticated Encryption)
-- **Key Derivation**: PBKDF2WithHmacSHA256 (65,536 iterations)
-- **Encoding**: Base64
-- **IDE**: VS Code, IntelliJ IDEA, or Eclipse
+# ✨ Overview
 
-## Security Features
+**Encryption Decryption Tool** is a desktop application developed using **Java Swing** that enables users to securely encrypt and decrypt both text and files using modern cryptographic standards.
 
-- **AES-256-GCM**: Industry-standard authenticated encryption
-- **PBKDF2**: Password-Based Key Derivation Function 2 with 65,536 iterations
-- **Random IV**: Unique 12-byte initialization vector per encryption
-- **Salt**: Unique 16-byte salt per encryption for key derivation
-- **Authentication Tag**: 128-bit GCM authentication tag prevents tampering
-- **No Hardcoded Keys**: All keys derived from user passwords
-- **No Password Storage**: Passwords are never stored or logged
+The application follows industry-recommended security practices by implementing:
 
-## Architecture
+- 🔐 AES-256-GCM Authenticated Encryption
+- 🔑 PBKDF2 Password-Based Key Derivation
+- 🎲 Secure Random Salt Generation
+- ⚡ Random Initialization Vector (IV)
+- 🛡️ Authentication Tag Verification
+- 📁 Secure File Encryption & Decryption
+- 🎨 Clean Dark-Themed GUI
+
+---
+
+# 🚀 Features
+
+### 🔒 Secure Text Encryption
+- Encrypt plain text instantly
+- AES-256-GCM encryption
+- Base64 encoded encrypted output
+
+### 🔓 Secure Text Decryption
+- Restore encrypted text
+- Authentication verification
+- Wrong password detection
+
+### 📁 File Encryption
+- Encrypt any file
+- Secure output generation
+- Password protected
+
+### 📂 File Decryption
+- Restore encrypted files
+- Integrity verification
+- Supports all file types
+
+### 📋 Clipboard Support
+- Copy encrypted/decrypted text
+- One-click copy button
+
+### 💾 Save Output
+- Save encrypted text
+- Save decrypted text
+
+### 👁 Password Visibility Toggle
+- Show / Hide password
+- Better user experience
+
+### ⚠ Input Validation
+- Empty input detection
+- Password validation
+- Secure exception handling
+
+---
+
+
+# 🏗 Architecture
 
 ```
-Input Module:
-  - Plaintext / Ciphertext input
-  - Password input with show/hide toggle
-  - File selection via JFileChooser
-  - Input validation
-
-Processing Module:
-  - Input validation (InputValidator)
-  - Key derivation (PBKDF2)
-  - IV generation (SecureRandom)
-  - AES-GCM encryption/decryption (CryptoUtils)
-  - File I/O operations (FileEncryptionService)
-
-Output Module:
-  - Encrypted/decrypted text display
-  - Encrypted/decrypted file output
-  - Copy to clipboard
-  - Save to file
-  - Status messages
+                 User Input
+                      │
+                      ▼
+          ┌─────────────────────┐
+          │ Input Validation    │
+          └─────────────────────┘
+                      │
+                      ▼
+        Password → PBKDF2 Key Derivation
+                      │
+                      ▼
+         Secure Random Salt + Random IV
+                      │
+                      ▼
+          AES-256-GCM Encryption Engine
+                      │
+        ┌─────────────┴─────────────┐
+        ▼                           ▼
+ Text Encryption              File Encryption
+        ▼                           ▼
+ Base64 Output              Encrypted File
 ```
 
-## Folder Structure
+---
+
+# ⚙ Tech Stack
+
+| Technology | Purpose |
+|------------|----------|
+| ☕ Java 17+ | Programming Language |
+| 🖼 Java Swing | Desktop GUI |
+| 🔐 AES-256-GCM | Authenticated Encryption |
+| 🔑 PBKDF2WithHmacSHA256 | Key Derivation |
+| 🎲 SecureRandom | Salt & IV Generation |
+| 📄 Base64 | Cipher Encoding |
+| 💻 VS Code / IntelliJ | Development |
+
+---
+
+# 🔐 Security Features
+
+✅ AES-256-GCM Authenticated Encryption
+
+✅ PBKDF2WithHmacSHA256
+
+✅ 65,536 Iterations
+
+✅ Random Salt Generation
+
+✅ Random IV (12 Bytes)
+
+✅ 128-bit Authentication Tag
+
+✅ SecureRandom Implementation
+
+✅ Password-Based Encryption
+
+✅ No Hardcoded Keys
+
+✅ No Password Storage
+
+✅ UTF-8 Encoding Support
+
+---
+
+# 📂 Project Structure
 
 ```
-Encryption-Decryption-Tool-Java-GUI/
-|
-|-- src/
-|   |-- gui/
-|   |   |-- EncryptionFrame.java      # Main GUI window
-|   |-- crypto/
-|   |   |-- CryptoUtils.java          # AES-GCM encryption engine
-|   |-- service/
-|   |   |-- FileEncryptionService.java # File operations service
-|   |-- utility/
-|   |   |-- InputValidator.java        # Input validation
-|   |-- exception/
-|   |   |-- CryptoException.java       # Crypto error handling
-|   |   |-- ValidationException.java  # Validation error handling
-|   |-- main/
-|   |   |-- Main.java                 # Application entry point
-|
-|-- sample_files/                     # Sample files for testing
-|-- encrypted_files/                  # Encrypted file output
-|-- decrypted_files/                # Decrypted file output
-|-- outputs/                          # Text output files
-|-- screenshots/                      # Project screenshots
-|-- docs/                             # Documentation
-|-- README.md                         # This file
-|-- .gitignore                        # Git ignore rules
+Encryption-Decryption-Tool-Java-GUI
+│
+├── src
+│   ├── crypto
+│   │     CryptoUtils.java
+│   │
+│   ├── exception
+│   │     CryptoException.java
+│   │     ValidationException.java
+│   │
+│   ├── gui
+│   │     EncryptionFrame.java
+│   │
+│   ├── main
+│   │     Main.java
+│   │
+│   ├── service
+│   │     FileEncryptionService.java
+│   │
+│   └── utility
+│         InputValidator.java
+│
+├── encrypted_files
+├── decrypted_files
+├── sample_files
+├── outputs
+├── screenshots
+├── README.md
+└── .gitignore
 ```
 
-## How to Run
+---
 
-### Option A: Command Line (VS Code Terminal)
+# ⚡ Getting Started
 
-1. Open VS Code terminal (Ctrl + `)
-2. Navigate to the project folder:
-   ```
-   cd Encryption-Decryption-Tool-Java-GUI
-   ```
-3. Compile all Java files:
-   ```
-   javac -d out src/exception/*.java src/crypto/*.java src/utility/*.java src/service/*.java src/gui/*.java src/main/*.java
-   ```
-4. Run the application:
-   ```
-   java -cp out main.Main
-   ```
+## Clone Repository
 
-### Option B: Using run.bat (Windows)
+```bash
+git clone https://github.com/shravanisahare14-web/Encryption-Decryption-Tool-Java-GUI.git
+```
 
-Create a `run.bat` file in the project root:
-```batch
-@echo off
-echo Compiling Java files...
+---
+
+## Compile
+
+```bash
 javac -d out src/exception/*.java src/crypto/*.java src/utility/*.java src/service/*.java src/gui/*.java src/main/*.java
-if %errorlevel% neq 0 (
-    echo Compilation failed!
-    pause
-    exit /b
-)
-echo Running application...
-java -cp out main.Main
-pause
 ```
 
-Double-click `run.bat` to run.
+---
 
-### Option C: IntelliJ IDEA
+## Run
 
-1. Open IntelliJ IDEA
-2. File -> New -> Project from Existing Sources
-3. Select the project folder
-4. Mark `src` as Sources Root
-5. Run `main.Main`
+```bash
+java -cp out main.Main
+```
 
-### Option D: Eclipse
+---
 
-1. Open Eclipse
-2. File -> Import -> Existing Projects into Workspace
-3. Select the project folder
-4. Run `main.Main`
+# 🎯 Usage
 
-## Usage Guide
+## 🔒 Encrypt Text
 
-### Text Encryption
-1. Enter plaintext in the Input area
-2. Enter a password (minimum 4 characters)
-3. Click "Encrypt Text"
-4. Copy the Base64 ciphertext from the Output area
+```
+Enter Text
+        ↓
+Enter Password
+        ↓
+Encrypt
+        ↓
+Copy Output
+```
 
-### Text Decryption
-1. Paste the ciphertext in the Input area
-2. Enter the same password used for encryption
-3. Click "Decrypt Text"
-4. The original plaintext appears in the Output area
+---
 
-### File Encryption
-1. Click "Select File" and choose a file
-2. Enter a password
-3. Click "Encrypt File"
-4. The encrypted file is saved to `encrypted_files/`
+## 🔓 Decrypt Text
 
-### File Decryption
-1. Click "Select File" and choose an encrypted file
-2. Enter the same password used for encryption
-3. Click "Decrypt File"
-4. The decrypted file is saved to `decrypted_files/`
+```
+Paste Ciphertext
+         ↓
+Enter Password
+         ↓
+Decrypt
+         ↓
+Original Text
+```
 
-## Sample Test Cases
+---
 
-| Test Case | Input | Password | Expected Result |
-|-----------|-------|----------|-----------------|
-| Encrypt text | "Hello World" | "mypassword" | Base64 ciphertext |
-| Decrypt text | Ciphertext | "mypassword" | "Hello World" |
-| Wrong password | Ciphertext | "wrongpass" | Error: Wrong password |
-| Empty text | "" | "password" | Validation error |
-| Empty password | "Hello" | "" | Validation error |
-| Unicode text | "Hello " | "pass123" | Encrypts/decrypts correctly |
-| Long text | 50,000 chars | "longpass" | Encrypts successfully |
-| File encryption | sample.txt | "filepass" | Encrypted file created |
-| File decryption | sample.txt.encrypted | "filepass" | Original file restored |
+## 📁 Encrypt File
 
-## Security Notes
+```
+Choose File
+      ↓
+Password
+      ↓
+Encrypt
+      ↓
+Encrypted File
+```
 
-- **Never use weak passwords** - Use strong, unique passwords
-- **Never lose your password** - There is no password recovery
-- **Do not commit real encrypted files** - Use sample files only for GitHub
-- **This is for educational use** - For production, consider additional hardening
-- **GCM mode prevents tampering** - Modified ciphertext will fail decryption
+---
 
-## Java Concepts Demonstrated
+## 📂 Decrypt File
 
-- Classes and Objects
-- Encapsulation and Modularity
-- Exception Handling (custom exceptions)
-- File I/O (FileInputStream, FileOutputStream)
-- Swing GUI (JFrame, JPanel, JTextArea, JButton, JFileChooser)
-- Event Handling (ActionListener, MouseListener)
-- Layout Managers (BorderLayout, GridLayout, FlowLayout)
-- Java Cryptography Architecture (JCA)
+```
+Choose Encrypted File
+          ↓
+Password
+          ↓
+Decrypt
+          ↓
+Original File
+```
+
+---
+
+# 🧪 Test Cases
+
+| Test | Expected Result |
+|------|----------------|
+| Encrypt Text | ✅ Cipher Generated |
+| Decrypt Text | ✅ Original Text |
+| Wrong Password | ✅ Authentication Error |
+| Empty Input | ✅ Validation Error |
+| Empty Password | ✅ Validation Error |
+| Unicode Text | ✅ Works Correctly |
+| Large Text | ✅ Encrypt Successfully |
+| File Encryption | ✅ Encrypted File Created |
+| File Decryption | ✅ File Restored |
+
+---
+
+# 📚 Java Concepts Used
+
+- Object-Oriented Programming
+- Encapsulation
+- Exception Handling
+- Swing GUI
+- Layout Managers
+- Event Handling
+- File I/O
+- Java Cryptography Architecture
 - Base64 Encoding
-- Character Encoding (UTF-8)
+- SecureRandom
+- UTF-8 Character Encoding
 
-## Interview Questions
+---
 
-**Q: Explain your project.**
-A: I built a Java Swing desktop application that encrypts and decrypts text and files using AES-256-GCM authenticated encryption. It uses PBKDF2 for secure password-based key derivation with 65,536 iterations, generates a random IV for each operation, and outputs Base64-encoded ciphertext. The GUI features a modern dark theme with input/output panels, password field with show/hide toggle, file selection, copy/save functionality, and comprehensive error handling.
+# 💡 Why AES-GCM?
 
-**Q: Why AES-GCM over AES-CBC?**
-A: AES-GCM provides both confidentiality and authenticity. It includes an authentication tag that detects tampering. AES-CBC only provides confidentiality and is vulnerable to padding oracle attacks without additional MAC.
+✔ Confidentiality
 
-**Q: Why PBKDF2?**
-A: PBKDF2 (Password-Based Key Derivation Function 2) stretches a user password into a cryptographically strong key using a salt and many iterations. This makes brute-force attacks computationally expensive.
+✔ Integrity
 
-**Q: Why a random IV per encryption?**
-A: Using the same IV with the same key produces identical ciphertext, which leaks information. A random IV ensures each encryption is unique even with the same plaintext and password.
+✔ Authentication
 
-## Future Improvements
+✔ Tamper Detection
 
-- Add password strength indicator
-- Support for multiple encryption algorithms
-- Drag-and-drop file selection
-- Recent activity log (without storing passwords)
-- Theme selector (light/dark)
-- JavaFX version with modern UI
-- Packaged executable JAR with launch4j
-- JUnit test suite
+✔ Industry Standard
 
-## Author
+✔ Used in Modern Secure Applications
 
-Student Project - Encryption Decryption Tool Using Java GUI
-Built for educational and defensive cybersecurity purposes.
+---
 
-## License
+# 🌍 Industry Applications
 
-This project is for educational use only. Do not use for malicious purposes.
+🏦 Banking Systems
+
+📱 Secure Messaging Apps
+
+☁ Cloud Storage
+
+🔐 Password Managers
+
+🏥 Healthcare Systems
+
+🏢 Enterprise Security
+
+📂 Secure File Sharing
+
+🛡 Cybersecurity Solutions
+
+---
+
+# 🚀 Future Enhancements
+
+- Password Strength Meter
+- Drag & Drop File Support
+- Light/Dark Theme
+- JavaFX UI
+- Multiple Encryption Algorithms
+- Activity History
+- Export Logs
+- Executable JAR
+- JUnit Test Suite
+
+
+
+# 📊 Project Highlights
+
+| Category | Details |
+|----------|---------|
+| Language | Java |
+| GUI | Java Swing |
+| Encryption | AES-256-GCM |
+| Key Derivation | PBKDF2 |
+| Encoding | Base64 |
+| Security | Authenticated Encryption |
+| File Support | Yes |
+| Clipboard Support | Yes |
+| Password Protection | Yes |
+
+---
+
+# 👩‍💻 Author
+
+### **Shravani Sahare**
+
+**B.Tech - Electronics & Communication Engineering**
+
+Passionate about **Java Development**, **Cybersecurity**, **AI**, **Embedded Systems**, and building industry-oriented software projects.
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project useful, consider giving it a Star!
+
+**Made with ❤️ using Java & Modern Cryptography**
+
+</div>
